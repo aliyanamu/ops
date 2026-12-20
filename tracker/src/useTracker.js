@@ -7,6 +7,7 @@ import { applyFieldUpdate } from './rows'
 
 const JOBS_PATH      = 'data/jobs.json'
 const COMPANIES_PATH = 'data/companies.json'
+const STUDY_PATH     = 'data/study.json'
 
 const ghApi = (path) =>
   `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${encodeURIComponent(path)}`
@@ -31,6 +32,15 @@ async function fetchJsonFile(path, pat) {
   const bytes  = Uint8Array.from(atob(meta.content.replace(/\n/g, '')), c => c.charCodeAt(0))
   const content = JSON.parse(new TextDecoder('utf-8').decode(bytes))
   return { content, sha: meta.sha }
+}
+
+// study.json may not be pushed yet: treat a 404 as an empty list instead of failing the whole load.
+async function fetchStudyFile(pat) {
+  try { return await fetchJsonFile(STUDY_PATH, pat) }
+  catch (err) {
+    if (err.message.includes('404')) return { content: { programs: [] }, sha: null }
+    throw err
+  }
 }
 
 async function fetchTextFile(path, pat) {
@@ -63,7 +73,7 @@ async function pushJsonFile(path, pat, sha, content, message) {
       Accept: 'application/vnd.github.v3+json',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ message, content: base64, sha: currentSha, branch: BRANCH }),
+    body: JSON.stringify({ message, content: base64, ...(currentSha && { sha: currentSha }), branch: BRANCH }),
   })
 
   let res = await doPut(sha)
@@ -85,7 +95,8 @@ async function pushJsonFile(path, pat, sha, content, message) {
 export function useTracker() {
   const [jobs,      setJobs]      = useState(null)   // Job[]
   const [companies, setCompanies] = useState(null)   // Company[]
-  const shaRef = useRef({ jobs: null, companies: null })
+  const [study,     setStudy]     = useState(null)   // StudyProgram[]
+  const shaRef = useRef({ jobs: null, companies: null, study: null })
 
   const [activeSheet,    setActiveSheet]    = useState('Jobs')
   const [status,         setStatus]         = useState('idle')
@@ -118,6 +129,7 @@ export function useTracker() {
         ])
         setJobs(j.jobs)
         setCompanies(c.companies)
+        setStudy([])
         setDirtyCount(0)
         setStatus('idle')
         setStatusMessage(tr('status.demoLoaded', { count: j.jobs.length }))
@@ -135,11 +147,13 @@ export function useTracker() {
 
     setStatus('loading'); setStatusMessage(tr('status.loading'))
     try {
-      const [jobsRes, companiesRes] = await Promise.all([
+      const [jobsRes, companiesRes, studyRes] = await Promise.all([
         fetchJsonFile(JOBS_PATH, pat),
         fetchJsonFile(COMPANIES_PATH, pat),
+        fetchStudyFile(pat),
       ])
-      shaRef.current = { jobs: jobsRes.sha, companies: companiesRes.sha }
+      shaRef.current = { jobs: jobsRes.sha, companies: companiesRes.sha, study: studyRes.sha }
+      setStudy(studyRes.content.programs)
       setJobs(jobsRes.content.jobs)
       setCompanies(companiesRes.content.companies)
       setDirtyCount(0)
@@ -156,7 +170,7 @@ export function useTracker() {
   // -------------------------------------------------------------------------
   const saveWorkbook = useCallback(async () => {
     if (DEMO) return   // read-only demo: never write, never hit the skip-delete confirm
-    if (!jobs || !companies) { setStatusMessage(tr('status.nothingToSave')); return }
+    if (!jobs || !companies || !study) { setStatusMessage(tr('status.nothingToSave')); return }
     let pat = getPat()
     if (!pat) {
       pat = promptForPat()
@@ -173,18 +187,19 @@ export function useTracker() {
 
     setStatus('saving'); setStatusMessage(tr('status.saving'))
     try {
-      const [newJobsSha, newCompaniesSha] = await Promise.all([
+      const [newJobsSha, newCompaniesSha, newStudySha] = await Promise.all([
         pushJsonFile(JOBS_PATH,      pat, shaRef.current.jobs,      { jobs: jobsToSave }, 'chore: update jobs.json via tracker'),
         pushJsonFile(COMPANIES_PATH, pat, shaRef.current.companies, { companies },         'chore: update companies.json via tracker'),
+        pushJsonFile(STUDY_PATH,     pat, shaRef.current.study,     { programs: study },   'chore: update study.json via tracker'),
       ])
-      shaRef.current = { jobs: newJobsSha, companies: newCompaniesSha }
+      shaRef.current = { jobs: newJobsSha, companies: newCompaniesSha, study: newStudySha }
       if (skipRows.length > 0) setJobs(jobsToSave)
       setDirtyCount(0)
       setStatus('saved'); setStatusMessage(tr('status.saved'))
     } catch (err) {
       setStatus('error'); setStatusMessage(tr('status.saveFailed', { error: err.message }))
     }
-  }, [jobs, companies, tr])
+  }, [jobs, companies, study, tr])
 
   // -------------------------------------------------------------------------
   // updateField(entity, idx, field, value)
@@ -192,7 +207,13 @@ export function useTracker() {
   //   idx:    index into jobs[] or companies[]
   // -------------------------------------------------------------------------
   const updateField = useCallback((entity, idx, field, value) => {
-    if (entity === 'companies') {
+    if (entity === 'study') {
+      setStudy(prev => {
+        const next = [...prev]
+        next[idx] = { ...next[idx], [field]: value }
+        return next
+      })
+    } else if (entity === 'companies') {
       setCompanies(prev => {
         const next = [...prev]
         next[idx] = { ...next[idx], [field]: value }
@@ -211,8 +232,8 @@ export function useTracker() {
   // -------------------------------------------------------------------------
   const logout = useCallback(() => {
     localStorage.removeItem('gh_pat')
-    setJobs(null); setCompanies(null)
-    shaRef.current = { jobs: null, companies: null }
+    setJobs(null); setCompanies(null); setStudy(null)
+    shaRef.current = { jobs: null, companies: null, study: null }
     setDirtyCount(0)
     setStatus('idle'); setStatusMessage(tr('status.loggedOut'))
   }, [tr])
@@ -224,6 +245,7 @@ export function useTracker() {
     workbook,   // { jobs, companies } or null
     jobs,
     companies,
+    study,
     activeSheet, setActiveSheet,
     dirtyCount,
     status, statusMessage,

@@ -18,6 +18,10 @@ export const SCHEMA = {
     appLink: 12, salary: 13, contact: 14, nextAction: 15, followUpDate: 16,
     notes: 17, hide: 18,
   },
+  Study: {
+    num: 1, program: 2, university: 3, country: 4, type: 5, status: 6, intake: 7,
+    deadline: 8, languageReq: 9, funding: 10, link: 11, notes: 12,
+  },
   Companies: {
     num: 1, company: 2, careersUrl: 3, enabled: 4, notes: 5, status: 6,
   },
@@ -54,6 +58,13 @@ export const HEADER_NAMES = {
   salary:           'Salary / Range',
   nextAction:       'Next Action',
   followUpDate:     'Follow-up Date',
+  // Study
+  program:          'Program',
+  university:       'University',
+  intake:           'Intake',
+  languageReq:      'Language Req.',
+  funding:          'Funding',
+  link:             'Link',
   // Companies
   careersUrl:       'Careers URL',
   enabled:          'Enabled',
@@ -89,6 +100,27 @@ export const DROPDOWN_OPTIONS = {
     submissionStatus: [
       { value: 'not_submitted', label: 'Not Submitted' },
       { value: 'submitted',     label: 'Submitted' },
+    ],
+  },
+  Study: {
+    country: [
+      { value: 'KR', label: 'South Korea' },
+      { value: 'JP', label: 'Japan' },
+    ],
+    type: [
+      { value: 'scholarship', label: 'Scholarship' },
+      { value: 'university',  label: 'University' },
+      { value: 'lab',         label: 'Lab' },
+    ],
+    status: [
+      { value: 'researching', label: 'Researching' },
+      { value: 'eligible',    label: 'Eligible' },
+      { value: 'preparing',   label: 'Preparing' },
+      { value: 'submitted',   label: 'Submitted' },
+      { value: 'interview',   label: 'Interview' },
+      { value: 'accepted',    label: 'Accepted' },
+      { value: 'rejected',    label: 'Rejected' },
+      { value: 'closed',      label: 'Closed' },
     ],
   },
   Applications: {

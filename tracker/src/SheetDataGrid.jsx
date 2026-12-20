@@ -4,14 +4,14 @@ import { Box, Typography, Switch, FormControlLabel } from '@mui/material'
 import { useWorkbookContext } from './WorkbookContext'
 import { useSettings, agGridTheme, useT } from './settings'
 import { SCHEMA, DROPDOWN_OPTIONS, HEADER_NAMES, REPO_OWNER, REPO_NAME, BRANCH } from './constants'
-import { isFieldEditable, jobToRow, prepToRow, appToRow, companyToRow } from './rows'
+import { isFieldEditable, jobToRow, prepToRow, appToRow, companyToRow, studyToRow } from './rows'
 import { CvSummaryView } from './CvSummaryView'
 import { DashboardView } from './DashboardView'
 import { GridToolbar } from './GridToolbar'
 
 const GITHUB_BLOB = `https://github.com/${REPO_OWNER}/${REPO_NAME}/blob/${BRANCH}/`
 
-const URL_FIELDS         = new Set(['url', 'jobUrl', 'appLink'])
+const URL_FIELDS         = new Set(['url', 'jobUrl', 'appLink', 'link'])
 const GITHUB_PATH_FIELDS = new Set(['qa', 'cvPath', 'coverLetterPath', 'cvUsed', 'coverLetter'])
 const BOOLEAN_FIELDS     = new Set(['hide'])
 
@@ -92,7 +92,7 @@ const WIDE_FIELDS = new Set(['notes', 'qa', 'why', 'videoNotes', 'elig'])
 // Main component
 // ---------------------------------------------------------------------------
 export function SheetDataGrid({ sheetName }) {
-  const { jobs, companies, updateField, dirtyCount } = useWorkbookContext()
+  const { jobs, companies, study, updateField, dirtyCount } = useWorkbookContext()
   const { mode, density } = useSettings()
   const t = useT()
   const [showHidden, setShowHidden] = useState(false)
@@ -145,6 +145,8 @@ export function SheetDataGrid({ sheetName }) {
         colDef.cellEditorParams = { options }
         colDef.cellRenderer     = ({ value }) => valueToLabel[value] ?? value ?? ''
         colDef.comparator       = (v1, v2) => (order[v1] ?? 999) - (order[v2] ?? 999)
+        // Study: group the list by pipeline stage by default.
+        if (sheetName === 'Study' && field === 'status') colDef.sort = 'asc'
       }
 
       if (isUrl)  colDef.cellRenderer = LinkCellRenderer
@@ -166,13 +168,15 @@ export function SheetDataGrid({ sheetName }) {
       result = jobs.map((job, idx) => job.preparation ? prepToRow(job, idx) : null).filter(Boolean)
     } else if (sheetName === 'Applications') {
       result = jobs.map((job, idx) => job.application ? appToRow(job, idx) : null).filter(Boolean)
+    } else if (sheetName === 'Study') {
+      result = (study ?? []).map((p, idx) => studyToRow(p, idx))
     } else if (sheetName === 'Companies') {
       result = companies.map((co, idx) => companyToRow(co, idx))
     }
 
     if (!showHidden && schema?.hide) result = result.filter(r => !r.hide)
     return result
-  }, [jobs, companies, sheetName, schema, showHidden, dirtyCount])
+  }, [jobs, companies, study, sheetName, schema, showHidden, dirtyCount])
 
   const hiddenCount = useMemo(() => {
     if (!schema?.hide || !jobs) return 0
@@ -219,10 +223,10 @@ export function SheetDataGrid({ sheetName }) {
     'row-apply':       ({ data }) => ['apply', 'easy_apply'].includes(data?.decision?.toLowerCase()),
     'row-saved':       ({ data }) => data?.decision?.toLowerCase() === 'saved',
     'row-skip':        ({ data }) => data?.decision?.toLowerCase() === 'skip',
-    'row-offer':       ({ data }) => data?.status?.toLowerCase() === 'offer',
+    'row-offer':       ({ data }) => ['offer', 'accepted'].includes(data?.status?.toLowerCase()),
     'row-interview':   ({ data }) => data?.status?.toLowerCase() === 'interview',
-    'row-applied':     ({ data }) => data?.status?.toLowerCase() === 'applied',
-    'row-rejected':    ({ data }) => data?.status?.toLowerCase() === 'rejected',
+    'row-applied':     ({ data }) => ['applied', 'submitted'].includes(data?.status?.toLowerCase()),
+    'row-rejected':    ({ data }) => ['rejected', 'closed'].includes(data?.status?.toLowerCase()),
   }), [])
 
   // Special views

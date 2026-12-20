@@ -8,6 +8,10 @@ This is user-layer context (like `modes/_profile.md`). Updates never overwrite i
 
 **→ [japan-pivot.md](japan-pivot.md)** — pivot toward Japan-based / Japan-company software roles, English-first (Door A), Japanese learned in parallel.
 
+## Parallel study track
+
+**[masters-ai/](masters-ai/README.md)**: Master's in AI, South Korea first then Japan, scholarship only, no TOPIK/JLPT to register. Tracked in the web tracker's **Study** tab. It does not change scanning or scoring.
+
 ## How a direction steers the pipeline
 
 A direction file can set a **location/market bias**. That bias is a *ranking nudge*, layered on top of — never replacing — the hard requirements in `modes/_profile.md`:

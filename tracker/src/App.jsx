@@ -15,6 +15,7 @@ const TABS = [
   { key: 'tab.jobs',         path: '/jobs',          sheet: 'Jobs'         },
   { key: 'tab.preparations', path: '/preparations',  sheet: 'Preparations' },
   { key: 'tab.applications', path: '/applications',  sheet: 'Applications' },
+  { key: 'tab.study',        path: '/study',         sheet: 'Study'        },
   { key: 'tab.companies',    path: '/companies',     sheet: 'Companies'    },
 ]
 

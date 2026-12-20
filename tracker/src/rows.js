@@ -105,6 +105,24 @@ export function appToRow(job, jobIdx) {
   }
 }
 
+export function studyToRow(p, idx) {
+  return {
+    id: idx, _entity: 'study', _idx: idx,
+    num: idx + 1,
+    program:     p.program ?? '',
+    university:  p.university ?? '',
+    country:     p.country ?? '',
+    type:        p.type ?? '',
+    status:      p.status ?? '',
+    intake:      p.intake ?? '',
+    deadline:    p.deadline ?? '',
+    languageReq: p.languageReq ?? '',
+    funding:     p.funding ?? '',
+    link:        p.link ?? '',
+    notes:       p.notes ?? '',
+  }
+}
+
 export function companyToRow(company, idx) {
   return {
     id: idx, _entity: 'companies', _idx: idx,

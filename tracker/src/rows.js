@@ -123,6 +123,13 @@ export function studyToRow(p, idx) {
   }
 }
 
+// Generic row for the Universities / Scholarships sheets: copy every schema field, blank if missing.
+export function listToRow(entity, fields, p, idx) {
+  const row = { id: idx, _entity: entity, _idx: idx, num: idx + 1 }
+  for (const f of fields) if (f !== 'num') row[f] = p[f] ?? ''
+  return row
+}
+
 export function topicToRow(t, idx) {
   return {
     id: idx, _entity: 'topics', _idx: idx,

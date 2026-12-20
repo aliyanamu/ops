@@ -21,6 +21,8 @@ const CAREER_TABS = [
 const STUDY_TABS = [
   { key: 'tab.cvSummary',    path: '/cv-summary',   sheet: 'CV Summary'   },
   { key: 'tab.programs',     path: '/programs',      sheet: 'Study'        },
+  { key: 'tab.universities', path: '/universities',  sheet: 'Universities' },
+  { key: 'tab.scholarships', path: '/scholarships',  sheet: 'Scholarships' },
   { key: 'tab.topics',       path: '/topics',        sheet: 'Topics'       },
 ]
 const TABS = IS_STUDY ? STUDY_TABS : CAREER_TABS

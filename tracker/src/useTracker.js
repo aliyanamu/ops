@@ -9,6 +9,8 @@ import { IS_STUDY } from './track'
 const JOBS_PATH      = 'data/jobs.json'
 const COMPANIES_PATH = 'data/companies.json'
 const STUDY_PATH     = 'data/study.json'
+const UNIS_PATH      = 'data/universities.json'
+const SCHOLS_PATH    = 'data/scholarships.json'
 
 const ghApi = (path) =>
   `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${encodeURIComponent(path)}`
@@ -40,6 +42,18 @@ async function fetchStudyFile(pat) {
   try { return await fetchJsonFile(STUDY_PATH, pat) }
   catch (err) {
     if (err.message.includes('404')) return { content: { programs: [] }, sha: null }
+    throw err
+  }
+}
+
+// universities.json / scholarships.json keep a `_meta` block; carry it through saves.
+async function fetchListFile(path, key, pat) {
+  try {
+    const { content, sha } = await fetchJsonFile(path, pat)
+    const { [key]: rows = [], ...meta } = content
+    return { rows, meta, sha }
+  } catch (err) {
+    if (err.message.includes('404')) return { rows: [], meta: {}, sha: null }
     throw err
   }
 }
@@ -98,7 +112,10 @@ export function useTracker() {
   const [companies, setCompanies] = useState(null)   // Company[]
   const [study,     setStudy]     = useState(null)   // StudyProgram[]
   const [topics,    setTopics]    = useState(null)   // ResearchTopic[]
-  const shaRef = useRef({ jobs: null, companies: null, study: null })
+  const [universities,  setUniversities]  = useState(null)   // University[]
+  const [scholarships,  setScholarships]  = useState(null)   // Scholarship[]
+  const shaRef = useRef({ jobs: null, companies: null, study: null, unis: null, schols: null })
+  const metaRef = useRef({ unis: {}, schols: {} })
 
   const [activeSheet,    setActiveSheet]    = useState('Jobs')
   const [status,         setStatus]         = useState('idle')
@@ -131,7 +148,7 @@ export function useTracker() {
         ])
         setJobs(j.jobs)
         setCompanies(c.companies)
-        setStudy([]); setTopics([])
+        setStudy([]); setTopics([]); setUniversities([]); setScholarships([])
         if (IS_STUDY) { setJobs([]); setCompanies([]) }
         setDirtyCount(0)
         setStatus('idle')
@@ -152,8 +169,14 @@ export function useTracker() {
     try {
       // Study track only touches study.json; jobs/companies stay [] so the shared grid guards pass.
       if (IS_STUDY) {
-        const studyRes = await fetchStudyFile(pat)
-        shaRef.current = { jobs: null, companies: null, study: studyRes.sha }
+        const [studyRes, unisRes, scholsRes] = await Promise.all([
+          fetchStudyFile(pat),
+          fetchListFile(UNIS_PATH, 'universities', pat),
+          fetchListFile(SCHOLS_PATH, 'scholarships', pat),
+        ])
+        shaRef.current = { jobs: null, companies: null, study: studyRes.sha, unis: unisRes.sha, schols: scholsRes.sha }
+        metaRef.current = { unis: unisRes.meta, schols: scholsRes.meta }
+        setUniversities(unisRes.rows); setScholarships(scholsRes.rows)
         setJobs([]); setCompanies([])
         setStudy(studyRes.content.programs ?? []); setTopics(studyRes.content.topics ?? [])
         setDirtyCount(0); setStatus('idle')
@@ -165,7 +188,7 @@ export function useTracker() {
         fetchJsonFile(COMPANIES_PATH, pat),
       ])
       shaRef.current = { jobs: jobsRes.sha, companies: companiesRes.sha, study: null }
-      setStudy([]); setTopics([])
+      setStudy([]); setTopics([]); setUniversities([]); setScholarships([])
       setJobs(jobsRes.content.jobs)
       setCompanies(companiesRes.content.companies)
       setDirtyCount(0)
@@ -182,7 +205,7 @@ export function useTracker() {
   // -------------------------------------------------------------------------
   const saveWorkbook = useCallback(async () => {
     if (DEMO) return   // read-only demo: never write, never hit the skip-delete confirm
-    if (!jobs || !companies || !study || !topics) { setStatusMessage(tr('status.nothingToSave')); return }
+    if (!jobs || !companies || !study || !topics || !universities || !scholarships) { setStatusMessage(tr('status.nothingToSave')); return }
     let pat = getPat()
     if (!pat) {
       pat = promptForPat()
@@ -201,7 +224,9 @@ export function useTracker() {
     try {
       if (IS_STUDY) {   // study track writes only study.json
         const sha = await pushJsonFile(STUDY_PATH, pat, shaRef.current.study, { programs: study, topics }, 'chore: update study.json via tracker')
-        shaRef.current = { ...shaRef.current, study: sha }
+        const unisSha = await pushJsonFile(UNIS_PATH, pat, shaRef.current.unis, { ...metaRef.current.unis, universities }, 'chore: update universities.json via tracker')
+        const scholsSha = await pushJsonFile(SCHOLS_PATH, pat, shaRef.current.schols, { ...metaRef.current.schols, scholarships }, 'chore: update scholarships.json via tracker')
+        shaRef.current = { ...shaRef.current, study: sha, unis: unisSha, schols: scholsSha }
         setDirtyCount(0)
         setStatus('saved'); setStatusMessage(tr('status.saved'))
         return
@@ -217,7 +242,7 @@ export function useTracker() {
     } catch (err) {
       setStatus('error'); setStatusMessage(tr('status.saveFailed', { error: err.message }))
     }
-  }, [jobs, companies, study, topics, tr])
+  }, [jobs, companies, study, topics, universities, scholarships, tr])
 
   // -------------------------------------------------------------------------
   // updateField(entity, idx, field, value)
@@ -225,8 +250,8 @@ export function useTracker() {
   //   idx:    index into jobs[] or companies[]
   // -------------------------------------------------------------------------
   const updateField = useCallback((entity, idx, field, value) => {
-    if (entity === 'study' || entity === 'topics') {
-      (entity === 'study' ? setStudy : setTopics)(prev => {
+    if (['study', 'topics', 'universities', 'scholarships'].includes(entity)) {
+      ({ study: setStudy, topics: setTopics, universities: setUniversities, scholarships: setScholarships })[entity](prev => {
         const next = [...prev]
         next[idx] = { ...next[idx], [field]: value }
         return next
@@ -250,7 +275,7 @@ export function useTracker() {
   // -------------------------------------------------------------------------
   const logout = useCallback(() => {
     localStorage.removeItem('gh_pat')
-    setJobs(null); setCompanies(null); setStudy(null); setTopics(null)
+    setJobs(null); setCompanies(null); setStudy(null); setTopics(null); setUniversities(null); setScholarships(null)
     shaRef.current = { jobs: null, companies: null, study: null }
     setDirtyCount(0)
     setStatus('idle'); setStatusMessage(tr('status.loggedOut'))
@@ -265,6 +290,8 @@ export function useTracker() {
     companies,
     study,
     topics,
+    universities,
+    scholarships,
     activeSheet, setActiveSheet,
     dirtyCount,
     status, statusMessage,

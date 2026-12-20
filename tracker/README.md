@@ -1,10 +1,10 @@
 # Career Ops Tracker
 
-[![Build & deploy tracker](https://github.com/aliyanamu/career-ops/actions/workflows/build-tracker.yml/badge.svg)](https://github.com/aliyanamu/career-ops/actions/workflows/build-tracker.yml)
+[![Build & deploy tracker](https://github.com/aliyanamu/ops/actions/workflows/build-tracker.yml/badge.svg)](https://github.com/aliyanamu/ops/actions/workflows/build-tracker.yml)
 
 A spreadsheet-style dashboard for a job-search pipeline — jobs, preparations, applications, and companies — that runs entirely in the browser with **no backend**. GitHub is the database: the app reads and writes `data/jobs.json` and `data/companies.json` in this repo directly through the GitHub Contents API using a personal access token you store locally.
 
-**[▶ Live demo](https://aliyanamu.github.io/career-ops/?demo=1)** — loads bundled sample data, no token, read-only.
+**[▶ Live demo](https://aliyanamu.github.io/ops/career/?demo=1)** — loads bundled sample data, no token, read-only.
 
 ## Why it's interesting
 

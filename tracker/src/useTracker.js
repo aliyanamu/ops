@@ -120,7 +120,7 @@ export function useTracker() {
   // -------------------------------------------------------------------------
   const loadWorkbook = useCallback(async () => {
     // Demo mode: load bundled sample data, no PAT, no GitHub. BASE_URL matters —
-    // the app is served under /career-ops/, so a bare relative path would break.
+    // the app is served under /ops/, so a bare relative path would break.
     if (DEMO) {
       setStatus('loading'); setStatusMessage(tr('status.loadingDemo'))
       try {

@@ -1,5 +1,5 @@
 export const REPO_OWNER = 'aliyanamu'
-export const REPO_NAME = 'career-ops'
+export const REPO_NAME = 'ops'
 export const BRANCH = 'main'
 
 export const SCHEMA = {

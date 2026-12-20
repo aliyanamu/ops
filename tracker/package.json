@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && mkdir -p dist/study-ops && cp dist/index.html dist/study-ops/index.html",
+    "build": "vite build && for t in career study; do mkdir -p dist/$t && cp dist/index.html dist/$t/index.html; done",
     "lint": "eslint .",
     "test": "vitest run",
     "preview": "vite preview"

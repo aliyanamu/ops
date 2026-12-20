@@ -47,3 +47,38 @@ Jakarta/Bali-local, and worldwide-remote.
 - [ ] http://job-boards.greenhouse.io/nametag/jobs/4307559009 | nametag | Job Application for Senior Backend Engineer at Nametag
 - [ ] https://www.facebook.com/groups/robinsworks/posts/1540315423592115/ | facebook.com | What software engineering jobs are available for new ...
 - [ ] https://komatsu.jobs/job/AI-Senior-Software-Engineer/35901-en_US/ | komatsu.jobs | AI Senior Software Engineer - Komatsu Jobs
+
+- [ ] https://job-boards.greenhouse.io/anthropic/jobs/5507447008 | Anthropic | [Tokyo] Applied AI Architect, Cyber
+- [ ] https://jobs.ashbyhq.com/supabase/b75ba81e-54cc-4393-a575-bc41776b0113 | Supabase | Software Engineer - Spark (APAC)
+- [ ] https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e | Supabase | Storage Platform Engineer
+- [ ] https://jobs.ashbyhq.com/supabase/58bdebab-b544-41df-8c25-de6c7ba60723 | Supabase | Software Engineer, Observability - Logging (Japan, Singapore)
+- [ ] https://jobs.ashbyhq.com/ElevenLabs/0547cf3a-856f-4db2-8307-73db634c4096 | ElevenLabs | Full-Stack Engineer - ElevenMusic
+- [ ] https://jobs.ashbyhq.com/supabase/d0d03493-8266-4cbc-ae78-cef4195e171d | Supabase | Software Engineer - Pipelines
+- [ ] https://job-boards.eu.greenhouse.io/straitsx/jobs/5057910101 | StraitsX | Software Engineer, Trading Desk
+- [ ] https://job-boards.eu.greenhouse.io/straitsx/jobs/5028756101 | StraitsX | Software Engineer, Payment Products
+
+- [ ] https://www.fivetran.com/careers/job?gh_jid=8215115003 | Fivetran | Senior Software Engineer
+- [ ] https://www.fivetran.com/careers/job?gh_jid=8046052003 | Fivetran | Senior Software Engineer - Fusion Adapters
+- [ ] https://job-boards.greenhouse.io/twilio/jobs/8400404 | Twilio | Staff Platform Engineer
+- [ ] https://job-boards.greenhouse.io/anthropic/jobs/5497409008 | Anthropic | Forward Deployed  Engineer
+- [ ] https://job-boards.greenhouse.io/twilio/jobs/8393931 | Twilio | Staff, Fullstack Software Engineer (P4)
+- [ ] https://job-boards.greenhouse.io/twilio/jobs/8131089 | Twilio | Software Engineer, (P2)
+- [ ] https://job-boards.greenhouse.io/twilio/jobs/8419044 | Twilio | Software Engineer Platform Access L3
+- [ ] https://job-boards.greenhouse.io/twilio/jobs/8448058 | Twilio | Architect, Software Engineering
+- [ ] https://jobs.ashbyhq.com/whippy/8013f907-e90f-4e3d-92c2-d14808891efb | Whippy | Forward Deployed Engineer (Brazil)
+- [ ] https://job-boards.greenhouse.io/grafanalabs/jobs/6278574004 | Grafana Labs | Senior AI Engineer - Grafana AI/ML | Australia | Remote
+- [ ] https://job-boards.greenhouse.io/twilio/jobs/8405809 | Twilio | Software Engineer (L2) Supernetwork
+- [ ] https://job-boards.greenhouse.io/twilio/jobs/8447760 | Twilio | Staff Software Engineer, Backend
+- [ ] https://job-boards.greenhouse.io/grafanalabs/jobs/6278569004 | Grafana Labs | Senior AI Engineer - Grafana AI/ML | Ireland | Remote
+- [ ] https://job-boards.greenhouse.io/grafanalabs/jobs/6277261004 | Grafana Labs | Senior Software Engineer - Databases SRE | Ireland | Remote
+- [ ] https://job-boards.greenhouse.io/grafanalabs/jobs/6278568004 | Grafana Labs | Senior AI Engineer - Grafana AI/ML | Germany | Remote
+- [ ] https://job-boards.greenhouse.io/grafanalabs/jobs/6277263004 | Grafana Labs | Senior Software Engineer - Databases SRE | Gemany | Remote
+- [ ] https://job-boards.greenhouse.io/grafanalabs/jobs/6278562004 | Grafana Labs | Senior AI Engineer - Grafana AI/ML | Spain | Remote
+- [ ] https://job-boards.greenhouse.io/grafanalabs/jobs/6277262004 | Grafana Labs | Senior Software Engineer - Databases SRE | Spain | Remote
+- [ ] https://job-boards.greenhouse.io/grafanalabs/jobs/6277264004 | Grafana Labs | Senior Software Engineer - Databases SRE | Sweden | Remote
+- [ ] https://job-boards.greenhouse.io/gitlab/jobs/8935315002 | GitLab | Backend Engineer, Trusted Agentic Development
+- [ ] https://job-boards.greenhouse.io/gitlab/jobs/8973111002 | GitLab | Intermediate Backend Engineer
+- [ ] https://job-boards.greenhouse.io/gitlab/jobs/8926105002 | GitLab | Staff Backend Engineer, Performance Enablement
+- [ ] https://job-boards.greenhouse.io/gitlab/jobs/8978340002 | GitLab | Staff Backend Engineer, Trusted Agentic Development
+- [ ] https://job-boards.greenhouse.io/gitlab/jobs/8955480002 | GitLab | Senior Backend Engineer
+- [ ] https://databricks.com/company/careers/open-positions/job?gh_jid=8951023002 | Databricks | Sr. Staff Forward Deployed Engineer

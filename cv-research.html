@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hana Aliyah Mufidah - CV (Research Volunteer)</title>
+<style>
+  @font-face {
+    font-family: 'Space Grotesk';
+    src: url('./fonts/space-grotesk-latin.woff2') format('woff2');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'Space Grotesk';
+    src: url('./fonts/space-grotesk-latin-ext.woff2') format('woff2');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('./fonts/dm-sans-latin.woff2') format('woff2');
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('./fonts/dm-sans-latin-ext.woff2') format('woff2');
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #000;
+    background: #ffffff;
+    padding: 0;
+    margin: 0;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 8.5in;
+    margin: 0 auto;
+    padding: 2px 0;
+  }
+
+  /* === HEADER === */
+  .header {
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+
+  .header-role {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #000;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+
+  .header-gradient {
+    height: 2px;
+    background: linear-gradient(to right, #000, #000);
+    border-radius: 1px;
+    margin-bottom: 10px;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 9.5px;
+    line-height: 1.4;
+    color: #555;
+  }
+
+  .contact-row a {
+    color: #555;
+    text-decoration: none;
+  }
+
+  .contact-row .separator {
+    color: #ccc;
+  }
+
+  /* === SECTIONS === */
+  .section {
+    margin-bottom: 7px;
+  }
+
+  .section-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #000;
+    border-bottom: 1.5px solid #e2e2e2;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  /* === PROFESSIONAL SUMMARY === */
+  .summary-text {
+    font-size: 11px;
+    line-height: 1.55;
+    color: #2f2f2f;
+  }
+
+  /* Links must never break across lines */
+  a {
+    white-space: nowrap;
+  }
+
+  /* === CORE COMPETENCIES === */
+  .competencies-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .competency-tag {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: #000;
+    background: #fff;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+  }
+
+  /* === WORK EXPERIENCE === */
+  .job {
+    margin-bottom: 7px;
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 2px;
+  }
+
+  .job-company {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #000;
+  }
+
+  .job-period {
+    font-size: 10.5px;
+    color: #777;
+    white-space: nowrap;
+  }
+
+  .job-role {
+    font-size: 11px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+  }
+
+  .job-location {
+    font-size: 10px;
+    color: #888;
+  }
+
+  .job ul {
+    padding-left: 18px;
+    margin-top: 6px;
+  }
+
+  .job li {
+    font-size: 10.2px;
+    line-height: 1.4;
+    color: #333;
+    margin-bottom: 2px;
+  }
+
+  .job li strong {
+    font-weight: 600;
+  }
+
+  /* === PROJECTS === */
+  .project {
+    margin-bottom: 7px;
+  }
+
+  .project-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #000;
+  }
+
+  .project-badge {
+    font-size: 9px;
+    font-weight: 500;
+    color: #000;
+    background: #fff;
+    padding: 1px 6px;
+    border-radius: 2px;
+    margin-left: 6px;
+  }
+
+  .project-desc {
+    font-size: 10.5px;
+    color: #444;
+    margin-top: 3px;
+    line-height: 1.55;
+  }
+
+  .project-tech {
+    font-size: 9.5px;
+    color: #888;
+    margin-top: 3px;
+  }
+
+  /* === EDUCATION === */
+  .edu-item {
+    margin-bottom: 8px;
+  }
+
+  .edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .edu-title {
+    font-weight: 600;
+    font-size: 11px;
+    color: #333;
+  }
+
+  .edu-org {
+    color: #000;
+    font-weight: 500;
+  }
+
+  .edu-year {
+    font-size: 10px;
+    color: #777;
+    white-space: nowrap;
+  }
+
+  .edu-desc {
+    font-size: 10px;
+    color: #666;
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+
+  /* === CERTIFICATIONS === */
+  .cert-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .cert-title {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .cert-org {
+    color: #000;
+  }
+
+  .cert-year {
+    font-size: 10px;
+    color: #777;
+    white-space: nowrap;
+  }
+
+  /* === SKILLS === */
+  .skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .skill-item {
+    font-size: 10.5px;
+    color: #444;
+  }
+
+  .skill-category {
+    font-weight: 600;
+    color: #333;
+    font-size: 10.5px;
+  }
+
+  /* === PRINT === */
+  @media print {
+    body {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      padding: 0;
+    }
+  }
+
+  /* === PAGE BREAK CONTROL === */
+  .avoid-break,
+  .job,
+  .project,
+  .edu-item,
+  .cert-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header avoid-break">
+    <h1>Hana Aliyah Mufidah</h1>
+    <div class="header-role">Software Engineer, Research Volunteer (AI Coding Agents)</div>
+    <div class="contact-row">
+      <span>Yogyakarta, Indonesia</span>
+      <span class="separator">|</span>
+      <span>mufidah.hanaaliyah@gmail.com</span>
+      <span class="separator">|</span>
+      <a href="https://linkedin.com/in/hana-aliyah-mufidah">linkedin.com/in/hana-aliyah-mufidah</a>
+      <span class="separator">|</span>
+      <a href="https://github.com/aliyanamu">github.com/aliyanamu</a>
+    </div>
+  </div>
+
+  <div class="section avoid-break">
+    <div class="section-title">Summary</div>
+    <div class="summary-text">Software engineer with <strong>7+ years</strong> building production web and payments systems. From June to December 2026 I worked as an <strong>AI trainer</strong>, grading how frontier models behave on real coding tasks and writing the evidence behind each rating. I want to volunteer on research into where and why <strong>AI coding agents fail</strong> in real open-source code, extending existing published methods into domains they have not covered yet. I can help on the technical side: collecting and cleaning data, writing queries and small tools, and reading model outputs carefully. I'm new to formal research and looking to learn from a team while being useful from the start.</div>
+  </div>
+
+  <div class="section avoid-break">
+    <div class="section-title">Research Interests (open to change)</div>
+    <ul>
+      <li><strong>Where AI coding agents fail in smart-contract code:</strong> extending a published taxonomy of agentic pull-request failures, built from real GitHub data, to Solidity repositories, where subtle bugs (reentrancy, overflow, gas handling) are costly and hard to catch from a diff alone.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Experience</div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-company">DataAnnotation</span>
+        <span class="job-period">Jun 2026 - Dec 2026</span>
+      </div>
+      <div class="job-role">AI Trainer</div>
+      <ul>
+        <li>Compare and grade <strong>coding-agent trajectories</strong> against rubrics, including code review and bug fix tasks, and write evidence-based rationales for each rating.</li>
+        <li>Author <strong>agentic coding tasks</strong> end to end: write the problem, build the verifier and a reproducible containerized environment, and tune difficulty so frontier models fail on the intended crux rather than on an ambiguous prompt.</li>
+        <li>Review other contributors' submissions and correct rubrics, ratings and rationales.</li>
+        <li>Rate model responses in <strong>Indonesian and English</strong>, including image-prompt preference review.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-company">Nespay / PT Webtiga Teknologi Utama</span>
+        <span class="job-period">Apr 2025 - Jul 2026</span>
+      </div>
+      <div class="job-role">Mid-level Software Developer</div>
+      <div class="job-location">B2B multi-chain crypto-to-fiat payment platform.</div>
+      <ul>
+        <li>Contributed to and operated a multi-chain block indexer in <strong>Go</strong> that relays on-chain payment data to the backend, with Redis dedup so each transaction is reported once and cleanup jobs that keep <strong>PostgreSQL</strong> lean.</li>
+        <li>Built wallet and payment flows for a <strong>crypto-to-fiat on/off-ramp</strong> across EVM and TRON, and integrated KYC providers (Sumsub, Kredibel).</li>
+        <li>Diagnosed and fixed a <strong>production TRON signing failure</strong>, refusing to broadcast on a signature mismatch.</li>
+        <li>Led development of the <strong>React.js/Next.js Backoffice Dashboard</strong> and its backend for user and admin interfaces.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <span class="job-company">ION</span>
+        <span class="job-period">Feb 2020 - Dec 2024</span>
+      </div>
+      <div class="job-role">Productivity Engineer</div>
+      <ul>
+        <li>Built a <strong>natural-language people search</strong> for the ConnectX work management platform, returning relevance-ranked results from free text.</li>
+        <li>Built an integration app that synced <strong>HRIS data</strong> into the platform.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="section avoid-break">
+    <div class="section-title">Education &amp; Awards</div>
+    <div class="edu-item"><div class="edu-header"><span class="edu-title">B.S. Geophysical Engineering, <span class="edu-org">Bandung Institute of Technology</span></span><span class="edu-year">2011 - 2015</span></div><div class="job-location">Final project: magnetic characterization of sediment in the upper Citarum River and its relation to heavy metal pollution.</div></div>
+    <div class="edu-item"><div class="edu-header"><span class="edu-title">JavaScript Fullstack Immersive Program, <span class="edu-org">Hacktiv8</span></span><span class="edu-year">Nov 2018</span></div></div>
+    <div class="edu-item"><div class="edu-header"><span class="edu-title">3rd Place, DeFi Track, EDU Chain Hackathon</span><span class="edu-year">May 2025</span></div></div>
+  </div>
+
+  <div class="section avoid-break">
+    <div class="section-title">Core Competencies</div>
+    <div class="skills-grid">
+      <div class="skill-item"><span class="skill-category">AI Evaluation &amp; Research Support:</span> AI Model Evaluation &bull; Rubric-Based Grading &bull; Human-in-the-Loop Review &bull; Agentic Task Design &bull; Evidence-Based Writing &bull; Bilingual Indonesian/English Rating</div>
+      <div class="skill-item"><span class="skill-category">Technical:</span> Full-Stack Development &bull; TypeScript/JavaScript &bull; Node.js &bull; React/Next.js &bull; Go &bull; SQL/PostgreSQL &bull; Code Review</div>
+      <div class="skill-item"><span class="skill-category">Domain:</span> Payments &amp; Fintech Systems &bull; Web3 (Wallets, On/Off-Ramp, KYC)</div>
+      <div class="skill-item"><span class="skill-category">Spoken:</span> English (Professional; IELTS 7.5, past score) &bull; Korean (Conversational) &bull; Indonesian (Native)</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

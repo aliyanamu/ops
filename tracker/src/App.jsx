@@ -54,6 +54,10 @@ export default function App() {
       <AppBar position="static" color="primary">
         <Toolbar variant="dense">
           <Typography variant="h6" sx={{ flexGrow: 0, mr: 2 }}>{t(IS_STUDY ? 'app.titleStudy' : 'app.title')}</Typography>
+          <Button color="inherit" size="small" sx={{ mr: 1 }}
+            href={`${import.meta.env.BASE_URL}${IS_STUDY ? 'career' : 'study'}/`}>
+            {IS_STUDY ? 'Career' : 'Study'}
+          </Button>
           {DEMO && <Chip label={t('app.demo')} color="secondary" size="small" sx={{ mr: 1 }} />}
           <StatusChip status={status} message={statusMessage} />
           <Box sx={{ flexGrow: 1 }} />

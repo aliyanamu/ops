@@ -1321,6 +1321,525 @@
         "enabled": "Yes",
         "notes": "AI-training job board; client company undisclosed."
       }
+    },
+    {
+      "num": 177,
+      "dateAdded": "2026-12-12",
+      "url": "https://www.fivetran.com/careers/job?gh_jid=8215115003",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Bengaluru, Karnataka, India, APAC",
+      "role": "Senior Software Engineer",
+      "company": {
+        "company": "Fivetran"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 178,
+      "dateAdded": "2026-12-12",
+      "url": "https://www.fivetran.com/careers/job?gh_jid=8046052003",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Bengaluru, Karnataka, India, APAC",
+      "role": "Senior Software Engineer - Fusion Adapters",
+      "company": {
+        "company": "Fivetran"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 179,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8400404",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote - US",
+      "role": "Staff Platform Engineer",
+      "company": {
+        "company": "Twilio"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 180,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5497409008",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Tokyo, Japan",
+      "role": "Forward Deployed  Engineer",
+      "company": {
+        "company": "Anthropic"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 181,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8393931",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote - US",
+      "role": "Staff, Fullstack Software Engineer (P4)",
+      "company": {
+        "company": "Twilio"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 182,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8131089",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote - US",
+      "role": "Software Engineer, (P2)",
+      "company": {
+        "company": "Twilio"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 183,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8419044",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote - US",
+      "role": "Software Engineer Platform Access L3",
+      "company": {
+        "company": "Twilio"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 184,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8448058",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote - US",
+      "role": "Architect, Software Engineering",
+      "company": {
+        "company": "Twilio"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 185,
+      "dateAdded": "2026-12-12",
+      "url": "https://jobs.ashbyhq.com/whippy/8013f907-e90f-4e3d-92c2-d14808891efb",
+      "source": "career-ops scan (ashby-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote - Latin America",
+      "role": "Forward Deployed Engineer (Brazil)",
+      "company": {
+        "company": "Whippy"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 186,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6278574004",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Australia (Remote)",
+      "role": "Senior AI Engineer - Grafana AI/ML | Australia | Remote",
+      "company": {
+        "company": "Grafana Labs"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 187,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8405809",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote - Ireland",
+      "role": "Software Engineer (L2) Supernetwork",
+      "company": {
+        "company": "Twilio"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 188,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8447760",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote - US",
+      "role": "Staff Software Engineer, Backend",
+      "company": {
+        "company": "Twilio"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 189,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6278569004",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Republic of Ireland (Remote)",
+      "role": "Senior AI Engineer - Grafana AI/ML | Ireland | Remote",
+      "company": {
+        "company": "Grafana Labs"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 190,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6277261004",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Republic of Ireland (Remote)",
+      "role": "Senior Software Engineer - Databases SRE | Ireland | Remote",
+      "company": {
+        "company": "Grafana Labs"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 191,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6278568004",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Germany (Remote)",
+      "role": "Senior AI Engineer - Grafana AI/ML | Germany | Remote",
+      "company": {
+        "company": "Grafana Labs"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 192,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6277263004",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Germany (Remote)",
+      "role": "Senior Software Engineer - Databases SRE | Gemany | Remote",
+      "company": {
+        "company": "Grafana Labs"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 193,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6278562004",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Spain (Remote)",
+      "role": "Senior AI Engineer - Grafana AI/ML | Spain | Remote",
+      "company": {
+        "company": "Grafana Labs"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 194,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6277262004",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Spain (Remote)",
+      "role": "Senior Software Engineer - Databases SRE | Spain | Remote",
+      "company": {
+        "company": "Grafana Labs"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 195,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6277264004",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Sweden (Remote)",
+      "role": "Senior Software Engineer - Databases SRE | Sweden | Remote",
+      "company": {
+        "company": "Grafana Labs"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 196,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8935315002",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote, Poland",
+      "role": "Backend Engineer, Trusted Agentic Development",
+      "company": {
+        "company": "GitLab"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 197,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8973111002",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote, Israel",
+      "role": "Intermediate Backend Engineer",
+      "company": {
+        "company": "GitLab"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 198,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8926105002",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote, Poland",
+      "role": "Staff Backend Engineer, Performance Enablement",
+      "company": {
+        "company": "GitLab"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 199,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8978340002",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote, Poland",
+      "role": "Staff Backend Engineer, Trusted Agentic Development",
+      "company": {
+        "company": "GitLab"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 200,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8955480002",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote, Poland",
+      "role": "Senior Backend Engineer",
+      "company": {
+        "company": "GitLab"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 201,
+      "dateAdded": "2026-12-12",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8951023002",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Scanned 2026-12-12 — pending evaluation | Loc: Remote - Washington D.C.; Washington, D.C.",
+      "role": "Sr. Staff Forward Deployed Engineer",
+      "company": {
+        "company": "Databricks"
+      },
+      "preparation": null,
+      "application": null
+    },
+    {
+      "num": 202,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.eu.greenhouse.io/straitsx/jobs/5054640101",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "Kuala Lumpur, Malaysia; Vietnam",
+      "fitScore": "",
+      "deadline": "",
+      "decision": "skip",
+      "hide": true,
+      "notes": "Liveness: active 2026-12-12. REPOST of #149 (same title; old posting 4925745101 expired, you applied 2026-07-13 and were rejected). Relocation to Malaysia would be needed; sponsorship unconfirmed. | SKIP 2026-12-12: repost of #149 (applied and rejected 2026-07); candidate chose to skip.",
+      "role": "Backend Engineer, Card Issuing",
+      "company": {
+        "num": "",
+        "company": "StraitsX",
+        "careersUrl": "https://job-boards.eu.greenhouse.io/straitsx",
+        "enabled": "Yes",
+        "notes": "Singapore/Malaysia fintech (stablecoin/payments). Previously applied #149."
+      }
+    },
+    {
+      "num": 203,
+      "dateAdded": "2026-12-12",
+      "url": "https://job-boards.eu.greenhouse.io/straitsx/jobs/5057685101",
+      "source": "career-ops scan (greenhouse-api)",
+      "elig": "",
+      "why": "Singapore",
+      "fitScore": "3.6",
+      "deadline": "",
+      "decision": "pending",
+      "hide": false,
+      "notes": "Evaluated 3.6/5 (reports/034). Singapore on-site, relocation only; EP sponsorship not stated. Lead role, no line-management evidence on CV. Pay not stated; SG senior avg ~S$7.8-9.1k/mo. Liveness: active 2026-12-12.",
+      "role": "Senior Software Engineer / Tech Lead, Transaction Monitoring Platform",
+      "company": {
+        "num": "",
+        "company": "StraitsX",
+        "careersUrl": "https://job-boards.eu.greenhouse.io/straitsx",
+        "enabled": "Yes",
+        "notes": "Singapore/Malaysia fintech (stablecoin/payments). Previously applied #149."
+      },
+      "report": "reports/034-straitsx-transaction-monitoring-2026-12-12.md",
+      "appNum": 30
     }
   ]
 }

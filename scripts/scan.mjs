@@ -150,6 +150,7 @@ function buildTitleFilter(titleFilter) {
 // Returns null when location_filter is absent (no filtering, backward-compatible).
 // ponytail: keyword heuristic, not geocoding. Evaluation still scores location
 // finely; this just cuts the obvious noise. Tune the lists in portals.yml.
+const GENERIC_LOC = /\b(fully|100%|remote|remotely|hybrid|work from home|wfh|distributed|only|eligible|opportunity|position|role|time|full|part|flexible)\b/g;
 function buildLocationFilter(locationFilter) {
   if (!locationFilter) return null;
   const allow = (locationFilter.allow || []).map(k => k.toLowerCase());
@@ -160,7 +161,10 @@ function buildLocationFilter(locationFilter) {
     const lower = (location || '').toLowerCase().trim();
     if (!lower) return true; // unknown location — keep, evaluation decides
     if (block.some(k => lower.includes(k))) return false;
-    return allow.length === 0 || allow.some(k => lower.includes(k));
+    if (allow.length === 0 || allow.some(k => lower.includes(k))) return true;
+    // No allowed place named: keep only if the string is pure generic remote
+    // ("Remote", "Fully Remote - Anywhere"). Anything naming another place ("Remote - Ireland") is dropped.
+    return lower.replace(GENERIC_LOC, '').replace(/[^a-z0-9]+/g, '') === '';
   };
 }
 
@@ -523,6 +527,9 @@ function runSelfCheck() {
   assert(locFilter('Tokyo, Japan'), 'Japan location passes');
   assert(locFilter(''), 'unknown/empty location kept');
   assert(!locFilter('San Francisco, CA'), 'on-site elsewhere dropped');
+  const strict = buildLocationFilter({ allow: ['japan', 'apac'], block: ['united states'] });
+  assert(!strict('Remote - Ireland') && !strict('Remote - US') && strict('Fully Remote') && strict('Remote - APAC'),
+    'remote naming an unlisted place dropped; pure remote kept');
   assert(!locFilter('Berlin, Germany'), 'on-site elsewhere dropped (2)');
   assert(!locFilter('Remote - Canada'), 'region-locked remote dropped');
   assert(!locFilter('United States - Remote Opportunity'),
@@ -713,10 +720,17 @@ async function main() {
     }
   }
 
+  // Sites we can't read headlessly (e.g. Cloudflare) — flagged `blocked_by:` in portals.yml, pending a Playwright sampling pass.
+  const blocked = [...(config.search_queries || []), ...(config.tracked_companies || [])].filter(x => x.blocked_by);
+  if (blocked.length > 0) {
+    console.log(`\nBlocked sites (${blocked.length}) — need Playwright check / alternative source:`);
+    for (const b of blocked) console.log(`  ⛔ ${b.name} (blocked_by: ${b.blocked_by})`);
+  }
+
   if (newOffers.length > 0) {
     console.log('\nNew offers:');
     for (const o of newOffers) {
-      console.log(`  + ${o.company} | ${o.title} | ${o.location || 'N/A'}`);
+      console.log(`  + ${o.url} | ${o.company} | ${o.title} | ${o.location || 'N/A'}`);
     }
     if (dryRun) {
       console.log('\n(dry run — run without --dry-run to save results)');

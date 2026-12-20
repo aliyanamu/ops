@@ -10,6 +10,12 @@ Source quality: **V** = checked on an official or guideline document in the 2026
 - 2027 window: **closed** (per Hana). 2028: expected, not announced.
 - Graduation needs 27 credits, thesis, comprehensive exam (2 subjects), and TOPIK 4 **or** English (TOEIC 730 / TOEFL iBT 79 / IELTS 6 / TEPS 329). So no TOPIK to enter.
 - NEXT is for non-government officers. 1.5 yr + 1 semester internship, mandatory Korean class 2h x 3/week (exempt at TOPIK 4). **Check:** KOICA eligibility (nationality, employer type, age) before investing time.
+- **Eligibility findings (2026-12-20, from search snippets, not the official PDF):**
+  - Indonesia appears on the eligible-country lists for both Hanyang NEXT and Hallym NEXT.
+  - Hallym's wording: "citizens of the 13 designated countries with foreign national parents" plus a bachelor's degree. **Unconfirmed for Hanyang**, and unclear what "foreign national parents" means. Check this first.
+  - Age: a preference for under 40, or TOPIK 3+, appeared in snippets. Not confirmed as a hard rule.
+  - NEXT is for non-government applicants, unlike the standard KOICA Scholarship (government officials).
+  - Still unverified: the Hanyang 2026 guideline (kecid.org PDF, Korean, text unreadable to my fetch), and any 2027/2028 call dates.
 - Same KOICA NEXT scheme also runs at Hallym (Climate-AI Convergence, koicanext@hallym.ac.kr, 2026 deadline was May 17, 2026).
 
 ### GKS-G (Global Korea Scholarship, Graduate)

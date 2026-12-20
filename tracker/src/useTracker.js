@@ -4,6 +4,7 @@ import { DEMO } from './demo'
 import { useSettings } from './settings'
 import { t } from './i18n'
 import { applyFieldUpdate } from './rows'
+import { IS_STUDY } from './track'
 
 const JOBS_PATH      = 'data/jobs.json'
 const COMPANIES_PATH = 'data/companies.json'
@@ -96,6 +97,7 @@ export function useTracker() {
   const [jobs,      setJobs]      = useState(null)   // Job[]
   const [companies, setCompanies] = useState(null)   // Company[]
   const [study,     setStudy]     = useState(null)   // StudyProgram[]
+  const [topics,    setTopics]    = useState(null)   // ResearchTopic[]
   const shaRef = useRef({ jobs: null, companies: null, study: null })
 
   const [activeSheet,    setActiveSheet]    = useState('Jobs')
@@ -129,7 +131,8 @@ export function useTracker() {
         ])
         setJobs(j.jobs)
         setCompanies(c.companies)
-        setStudy([])
+        setStudy([]); setTopics([])
+        if (IS_STUDY) { setJobs([]); setCompanies([]) }
         setDirtyCount(0)
         setStatus('idle')
         setStatusMessage(tr('status.demoLoaded', { count: j.jobs.length }))
@@ -147,13 +150,22 @@ export function useTracker() {
 
     setStatus('loading'); setStatusMessage(tr('status.loading'))
     try {
-      const [jobsRes, companiesRes, studyRes] = await Promise.all([
+      // Study track only touches study.json; jobs/companies stay [] so the shared grid guards pass.
+      if (IS_STUDY) {
+        const studyRes = await fetchStudyFile(pat)
+        shaRef.current = { jobs: null, companies: null, study: studyRes.sha }
+        setJobs([]); setCompanies([])
+        setStudy(studyRes.content.programs ?? []); setTopics(studyRes.content.topics ?? [])
+        setDirtyCount(0); setStatus('idle')
+        setStatusMessage(tr('status.loadedStudy', { programs: (studyRes.content.programs ?? []).length, topics: (studyRes.content.topics ?? []).length }))
+        return
+      }
+      const [jobsRes, companiesRes] = await Promise.all([
         fetchJsonFile(JOBS_PATH, pat),
         fetchJsonFile(COMPANIES_PATH, pat),
-        fetchStudyFile(pat),
       ])
-      shaRef.current = { jobs: jobsRes.sha, companies: companiesRes.sha, study: studyRes.sha }
-      setStudy(studyRes.content.programs)
+      shaRef.current = { jobs: jobsRes.sha, companies: companiesRes.sha, study: null }
+      setStudy([]); setTopics([])
       setJobs(jobsRes.content.jobs)
       setCompanies(companiesRes.content.companies)
       setDirtyCount(0)
@@ -170,7 +182,7 @@ export function useTracker() {
   // -------------------------------------------------------------------------
   const saveWorkbook = useCallback(async () => {
     if (DEMO) return   // read-only demo: never write, never hit the skip-delete confirm
-    if (!jobs || !companies || !study) { setStatusMessage(tr('status.nothingToSave')); return }
+    if (!jobs || !companies || !study || !topics) { setStatusMessage(tr('status.nothingToSave')); return }
     let pat = getPat()
     if (!pat) {
       pat = promptForPat()
@@ -187,19 +199,25 @@ export function useTracker() {
 
     setStatus('saving'); setStatusMessage(tr('status.saving'))
     try {
-      const [newJobsSha, newCompaniesSha, newStudySha] = await Promise.all([
+      if (IS_STUDY) {   // study track writes only study.json
+        const sha = await pushJsonFile(STUDY_PATH, pat, shaRef.current.study, { programs: study, topics }, 'chore: update study.json via tracker')
+        shaRef.current = { ...shaRef.current, study: sha }
+        setDirtyCount(0)
+        setStatus('saved'); setStatusMessage(tr('status.saved'))
+        return
+      }
+      const [newJobsSha, newCompaniesSha] = await Promise.all([
         pushJsonFile(JOBS_PATH,      pat, shaRef.current.jobs,      { jobs: jobsToSave }, 'chore: update jobs.json via tracker'),
         pushJsonFile(COMPANIES_PATH, pat, shaRef.current.companies, { companies },         'chore: update companies.json via tracker'),
-        pushJsonFile(STUDY_PATH,     pat, shaRef.current.study,     { programs: study },   'chore: update study.json via tracker'),
       ])
-      shaRef.current = { jobs: newJobsSha, companies: newCompaniesSha, study: newStudySha }
+      shaRef.current = { jobs: newJobsSha, companies: newCompaniesSha, study: null }
       if (skipRows.length > 0) setJobs(jobsToSave)
       setDirtyCount(0)
       setStatus('saved'); setStatusMessage(tr('status.saved'))
     } catch (err) {
       setStatus('error'); setStatusMessage(tr('status.saveFailed', { error: err.message }))
     }
-  }, [jobs, companies, study, tr])
+  }, [jobs, companies, study, topics, tr])
 
   // -------------------------------------------------------------------------
   // updateField(entity, idx, field, value)
@@ -207,8 +225,8 @@ export function useTracker() {
   //   idx:    index into jobs[] or companies[]
   // -------------------------------------------------------------------------
   const updateField = useCallback((entity, idx, field, value) => {
-    if (entity === 'study') {
-      setStudy(prev => {
+    if (entity === 'study' || entity === 'topics') {
+      (entity === 'study' ? setStudy : setTopics)(prev => {
         const next = [...prev]
         next[idx] = { ...next[idx], [field]: value }
         return next
@@ -232,7 +250,7 @@ export function useTracker() {
   // -------------------------------------------------------------------------
   const logout = useCallback(() => {
     localStorage.removeItem('gh_pat')
-    setJobs(null); setCompanies(null); setStudy(null)
+    setJobs(null); setCompanies(null); setStudy(null); setTopics(null)
     shaRef.current = { jobs: null, companies: null, study: null }
     setDirtyCount(0)
     setStatus('idle'); setStatusMessage(tr('status.loggedOut'))
@@ -246,6 +264,7 @@ export function useTracker() {
     jobs,
     companies,
     study,
+    topics,
     activeSheet, setActiveSheet,
     dirtyCount,
     status, statusMessage,

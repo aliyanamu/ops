@@ -3,38 +3,72 @@
     {
       "program": "KOICA-Hanyang NEXT Master's (AI Digital Convergence / Smart City)",
       "university": "Hanyang University ERICA",
-      "country": "KR", "type": "scholarship", "status": "researching",
-      "intake": "Aug 2028 (batch 3)", "deadline": "",
+      "country": "KR",
+      "type": "scholarship",
+      "status": "researching",
+      "intake": "Aug 2028 (batch 3)",
+      "deadline": "",
       "languageReq": "none to enter (TOPIK 4 or English test to graduate)",
-      "funding": "KOICA full", "link": "",
+      "funding": "KOICA full",
+      "link": "",
       "notes": "2027 closed. Verify KOICA eligibility and the 2028 call on the official site. Details in career-direction/masters-ai/programs.md"
     },
     {
       "program": "GKS-G 2027 (Graduate)",
       "university": "TBD, English-taught AI master's",
-      "country": "KR", "type": "scholarship", "status": "researching",
-      "intake": "Sep 2027", "deadline": "Feb-Mar 2027 (unconfirmed)",
+      "country": "KR",
+      "type": "scholarship",
+      "status": "researching",
+      "intake": "Sep 2027",
+      "deadline": "Feb-Mar 2027 (unconfirmed)",
       "languageReq": "none to apply; TOPIK 3 after language year unless English-taught exemption",
-      "funding": "Full", "link": "https://www.studyinkorea.go.kr",
+      "funding": "Full",
+      "link": "https://www.studyinkorea.go.kr",
       "notes": "Needs valid IELTS/TOEFL (retake). Shortlist 100% English-taught programs."
     },
     {
       "program": "Kyung Hee HCDL (MS/PhD, HCI)",
       "university": "Kyung Hee University",
-      "country": "KR", "type": "lab", "status": "researching",
-      "intake": "Next intake TBD", "deadline": "",
+      "country": "KR",
+      "type": "lab",
+      "status": "researching",
+      "intake": "Next intake TBD",
+      "deadline": "",
       "languageReq": "none; IELTS 6.0 / TOEFL iBT 80",
-      "funding": "Tuition support + stipend (case by case)", "link": "",
+      "funding": "Tuition support + stipend (case by case)",
+      "link": "",
       "notes": "Fall 2026 call passed. Use as a model for lab-direct outreach."
     },
     {
       "program": "MEXT Research Student (Master's, AI)",
       "university": "TBD, English-taught",
-      "country": "JP", "type": "scholarship", "status": "researching",
-      "intake": "2027", "deadline": "",
+      "country": "JP",
+      "type": "scholarship",
+      "status": "researching",
+      "intake": "2027",
+      "deadline": "",
       "languageReq": "none (English B2+)",
-      "funding": "Full", "link": "https://www.studyinjapan.go.jp",
+      "funding": "Full",
+      "link": "https://www.studyinjapan.go.jp",
       "notes": "List English-taught AI programs that accept MEXT; confirm no JLPT."
+    }
+  ],
+  "topics": [
+    {
+      "topic": "Human-AI interaction: how people work with AI coding assistants",
+      "area": "HCI / AI",
+      "status": "idea",
+      "fit": "Matches Hana's own AI-assisted workflow and the Kyung Hee HCDL research areas (HCI, usability, user modeling).",
+      "targets": "Kyung Hee HCDL",
+      "notes": "Candidate idea, not decided."
+    },
+    {
+      "topic": "AI for smart-city / sustainable building and construction management",
+      "area": "Smart city / AI",
+      "status": "idea",
+      "fit": "Lab area of SBCML in the KOICA-Hanyang AI Digital Convergence (Smart City track) program. Link to Hana's own background still to be made.",
+      "targets": "KOICA-Hanyang NEXT (Hanyang ERICA)",
+      "notes": "Candidate idea, not decided."
     }
   ]
 }

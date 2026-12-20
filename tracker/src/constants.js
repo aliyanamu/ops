@@ -22,6 +22,9 @@ export const SCHEMA = {
     num: 1, program: 2, university: 3, country: 4, type: 5, status: 6, intake: 7,
     deadline: 8, languageReq: 9, funding: 10, link: 11, notes: 12,
   },
+  Topics: {
+    num: 1, topic: 2, area: 3, status: 4, fit: 5, targets: 6, notes: 7,
+  },
   Companies: {
     num: 1, company: 2, careersUrl: 3, enabled: 4, notes: 5, status: 6,
   },
@@ -65,6 +68,10 @@ export const HEADER_NAMES = {
   languageReq:      'Language Req.',
   funding:          'Funding',
   link:             'Link',
+  topic:            'Research Topic',
+  area:             'Area',
+  fit:              'Why It Fits',
+  targets:          'Target Labs / Programs',
   // Companies
   careersUrl:       'Careers URL',
   enabled:          'Enabled',
@@ -121,6 +128,15 @@ export const DROPDOWN_OPTIONS = {
       { value: 'accepted',    label: 'Accepted' },
       { value: 'rejected',    label: 'Rejected' },
       { value: 'closed',      label: 'Closed' },
+    ],
+  },
+  Topics: {
+    status: [
+      { value: 'idea',      label: 'Idea' },
+      { value: 'exploring', label: 'Exploring' },
+      { value: 'drafting',  label: 'Drafting' },
+      { value: 'ready',     label: 'Ready' },
+      { value: 'dropped',   label: 'Dropped' },
     ],
   },
   Applications: {

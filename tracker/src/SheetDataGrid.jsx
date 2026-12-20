@@ -4,9 +4,10 @@ import { Box, Typography, Switch, FormControlLabel } from '@mui/material'
 import { useWorkbookContext } from './WorkbookContext'
 import { useSettings, agGridTheme, useT } from './settings'
 import { SCHEMA, DROPDOWN_OPTIONS, HEADER_NAMES, REPO_OWNER, REPO_NAME, BRANCH } from './constants'
-import { isFieldEditable, jobToRow, prepToRow, appToRow, companyToRow, studyToRow } from './rows'
+import { isFieldEditable, jobToRow, prepToRow, appToRow, companyToRow, studyToRow, topicToRow } from './rows'
 import { CvSummaryView } from './CvSummaryView'
 import { DashboardView } from './DashboardView'
+import { TRACK } from './track'
 import { GridToolbar } from './GridToolbar'
 
 const GITHUB_BLOB = `https://github.com/${REPO_OWNER}/${REPO_NAME}/blob/${BRANCH}/`
@@ -17,7 +18,7 @@ const BOOLEAN_FIELDS     = new Set(['hide'])
 
 // isFieldEditable + the row builders live in ./rows (pure, unit-tested).
 
-const colStateKey = (sheetName) => `career-ops-col-state-${sheetName}`
+const colStateKey = (sheetName) => `${TRACK}-ops-col-state-${sheetName}`
 
 // ---------------------------------------------------------------------------
 // Cell renderers
@@ -74,6 +75,7 @@ function DropdownCellEditor({ value: initialValue, onValueChange, stopEditing, o
 // Column widths
 // ---------------------------------------------------------------------------
 const MIN_WIDTHS = {
+  topic: 220, area: 150, fit: 240, targets: 220, program: 240, university: 180, intake: 130, languageReq: 200, funding: 160, country: 110, type: 110,
   num: 55, fitScore: 75, hide: 75, aiDisclaimer: 105, videoRequired: 105,
   cvStatus: 95, videoStatus: 110, submissionStatus: 130,
   dateAdded: 110, date: 110, dateApplied: 110, lastUpdate: 110,
@@ -86,13 +88,13 @@ const MIN_WIDTHS = {
   contact: 140, nextAction: 155,
 }
 
-const WIDE_FIELDS = new Set(['notes', 'qa', 'why', 'videoNotes', 'elig'])
+const WIDE_FIELDS = new Set(['notes', 'qa', 'why', 'videoNotes', 'elig', 'fit', 'targets'])
 
 // ---------------------------------------------------------------------------
 // Main component
 // ---------------------------------------------------------------------------
 export function SheetDataGrid({ sheetName }) {
-  const { jobs, companies, study, updateField, dirtyCount } = useWorkbookContext()
+  const { jobs, companies, study, topics, updateField, dirtyCount } = useWorkbookContext()
   const { mode, density } = useSettings()
   const t = useT()
   const [showHidden, setShowHidden] = useState(false)
@@ -146,7 +148,7 @@ export function SheetDataGrid({ sheetName }) {
         colDef.cellRenderer     = ({ value }) => valueToLabel[value] ?? value ?? ''
         colDef.comparator       = (v1, v2) => (order[v1] ?? 999) - (order[v2] ?? 999)
         // Study: group the list by pipeline stage by default.
-        if (sheetName === 'Study' && field === 'status') colDef.sort = 'asc'
+        if ((sheetName === 'Study' || sheetName === 'Topics') && field === 'status') colDef.sort = 'asc'
       }
 
       if (isUrl)  colDef.cellRenderer = LinkCellRenderer
@@ -170,13 +172,15 @@ export function SheetDataGrid({ sheetName }) {
       result = jobs.map((job, idx) => job.application ? appToRow(job, idx) : null).filter(Boolean)
     } else if (sheetName === 'Study') {
       result = (study ?? []).map((p, idx) => studyToRow(p, idx))
+    } else if (sheetName === 'Topics') {
+      result = (topics ?? []).map((p, idx) => topicToRow(p, idx))
     } else if (sheetName === 'Companies') {
       result = companies.map((co, idx) => companyToRow(co, idx))
     }
 
     if (!showHidden && schema?.hide) result = result.filter(r => !r.hide)
     return result
-  }, [jobs, companies, study, sheetName, schema, showHidden, dirtyCount])
+  }, [jobs, companies, study, topics, sheetName, schema, showHidden, dirtyCount])
 
   const hiddenCount = useMemo(() => {
     if (!schema?.hide || !jobs) return 0

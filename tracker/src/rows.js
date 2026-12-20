@@ -123,6 +123,19 @@ export function studyToRow(p, idx) {
   }
 }
 
+export function topicToRow(t, idx) {
+  return {
+    id: idx, _entity: 'topics', _idx: idx,
+    num: idx + 1,
+    topic:   t.topic ?? '',
+    area:    t.area ?? '',
+    status:  t.status ?? '',
+    fit:     t.fit ?? '',
+    targets: t.targets ?? '',
+    notes:   t.notes ?? '',
+  }
+}
+
 export function companyToRow(company, idx) {
   return {
     id: idx, _entity: 'companies', _idx: idx,

@@ -8,16 +8,23 @@ import { useWorkbookContext } from './WorkbookContext'
 import { SheetDataGrid } from './SheetDataGrid'
 import { SettingsDrawer, useT } from './settings'
 import { DEMO } from './demo'
+import { IS_STUDY } from './track'
 
-const TABS = [
+const CAREER_TABS = [
   { key: 'tab.cvSummary',    path: '/cv-summary',   sheet: 'CV Summary'   },
   { key: 'tab.dashboard',    path: '/dashboard',     sheet: 'Dashboard'    },
   { key: 'tab.jobs',         path: '/jobs',          sheet: 'Jobs'         },
   { key: 'tab.preparations', path: '/preparations',  sheet: 'Preparations' },
   { key: 'tab.applications', path: '/applications',  sheet: 'Applications' },
-  { key: 'tab.study',        path: '/study',         sheet: 'Study'        },
   { key: 'tab.companies',    path: '/companies',     sheet: 'Companies'    },
 ]
+const STUDY_TABS = [
+  { key: 'tab.cvSummary',    path: '/cv-summary',   sheet: 'CV Summary'   },
+  { key: 'tab.programs',     path: '/programs',      sheet: 'Study'        },
+  { key: 'tab.topics',       path: '/topics',        sheet: 'Topics'       },
+]
+const TABS = IS_STUDY ? STUDY_TABS : CAREER_TABS
+const HOME = IS_STUDY ? '/programs' : '/jobs'
 
 function StatusChip({ status, message }) {
   const colorMap = { idle: 'default', loading: 'info', saving: 'warning', saved: 'success', error: 'error' }
@@ -38,6 +45,7 @@ export default function App() {
   const t = useT()
 
   useEffect(() => { loadWorkbook() }, [loadWorkbook])
+  useEffect(() => { document.title = t(IS_STUDY ? 'app.titleStudy' : 'app.title') }, [t])
 
   const activeTabIndex = TABS.findIndex(t => location.pathname === t.path)
 
@@ -45,7 +53,7 @@ export default function App() {
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh' }}>
       <AppBar position="static" color="primary">
         <Toolbar variant="dense">
-          <Typography variant="h6" sx={{ flexGrow: 0, mr: 2 }}>{t('app.title')}</Typography>
+          <Typography variant="h6" sx={{ flexGrow: 0, mr: 2 }}>{t(IS_STUDY ? 'app.titleStudy' : 'app.title')}</Typography>
           {DEMO && <Chip label={t('app.demo')} color="secondary" size="small" sx={{ mr: 1 }} />}
           <StatusChip status={status} message={statusMessage} />
           <Box sx={{ flexGrow: 1 }} />
@@ -86,11 +94,11 @@ export default function App() {
 
       <Box sx={{ flex: 1, overflow: 'hidden', bgcolor: 'background.default' }}>
         <Routes>
-          <Route index element={<Navigate to="/jobs" replace />} />
+          <Route index element={<Navigate to={HOME} replace />} />
           {TABS.map(tab => (
             <Route key={tab.path} path={tab.path} element={<SheetDataGrid sheetName={tab.sheet} />} />
           ))}
-          <Route path="*" element={<Navigate to="/jobs" replace />} />
+          <Route path="*" element={<Navigate to={HOME} replace />} />
         </Routes>
       </Box>
     </Box>

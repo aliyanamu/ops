@@ -2,12 +2,16 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { Box, Typography, IconButton, CircularProgress, Divider, Tooltip } from '@mui/material'
 import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import { REPO_OWNER, REPO_NAME, BRANCH } from './constants'
+import { IS_STUDY } from './track'
 
 // Base CVs live in the repo root (not output/), so they're listed explicitly.
-const BASE_FILES   = [
-  { name: 'cv-default.pdf', path: 'cv-default.pdf' },
-  { name: 'cv-japan.pdf',   path: 'cv-japan.pdf'   },
-]
+const BASE_FILES   = IS_STUDY
+  ? [{ name: 'cv-study.pdf', path: 'cv-study.pdf' }]
+  : [
+    { name: 'cv-default.pdf', path: 'cv-default.pdf' },
+    { name: 'cv-japan.pdf',   path: 'cv-japan.pdf'   },
+  ]
+const OUTPUT_DIR = IS_STUDY ? 'output/study' : 'output'   // missing dir 404s and is ignored
 const DEFAULT_FILE = BASE_FILES[0]
 
 function authHeaders() {
@@ -33,7 +37,7 @@ export function CvSummaryView() {
 
   // Load output/ listing once
   useEffect(() => {
-    fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/output`, { headers: authHeaders() })
+    fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${OUTPUT_DIR}`, { headers: authHeaders() })
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(data => {
         const pdfs = data
